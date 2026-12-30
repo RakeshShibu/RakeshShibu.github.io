@@ -1,0 +1,65 @@
+/* The middle of the orbits. */
+.title {
+  top: 295px;
+  left: 50%;
+  width: 8em;
+  font-size: calc(34px * var(--text-scale, 1));
+  text-align: center;
+  transform: translate(-50%, -50%);
+}
+
+.planet {
+  top: 0;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  border-radius: 14px;
+  color: var(--color-ink);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.45;
+  white-space: nowrap;
+  transition:
+    color 0.2s,
+    opacity 0.25s;
+}
+
+/* On a slow computer the page can show before the scene has placed the links. */
+.planet:not([style]) {
+  visibility: hidden;
+}
+
+/* The links wait for the previous page to fade out, their colour does not wait. */
+:host(.is-current) .planet {
+  transition-delay: 0s, 0.3s;
+}
+
+.planet:hover,
+.planet:focus-visible {
+  color: var(--color-gold);
+}
+
+.icon {
+  display: block;
+  width: 32px;
+  height: 32px;
+}
+
+@media (max-width: 560px) {
+  .title {
+    top: 345px;
+    font-size: 30px;
+  }
+
+  .planet {
+    font-size: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .planet {
+    transition: none;
+  }
+}

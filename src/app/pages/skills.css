@@ -1,0 +1,163 @@
+/* A plain picture: the logos have no box, border or glow. */
+.logo {
+  position: absolute;
+  top: 0;
+  left: 0;
+  visibility: hidden;
+  width: 150px;
+  height: 150px;
+  max-width: none;
+  padding: 4px;
+  object-fit: contain;
+  cursor: pointer;
+}
+
+:host(.is-current) .logo {
+  pointer-events: auto;
+}
+
+.flow-group {
+  container-type: inline-size;
+  position: absolute;
+  z-index: 4;
+  top: 256px;
+  width: 32%;
+  visibility: hidden;
+  opacity: 0;
+}
+
+.flow-group:nth-of-type(1) {
+  left: 2%;
+}
+
+.flow-group:nth-of-type(2) {
+  left: 34%;
+}
+
+.flow-group:nth-of-type(3) {
+  left: 66%;
+}
+
+.flow-label {
+  color: var(--color-ink);
+  font-size: 18px;
+  font-weight: 700;
+  text-align: center;
+}
+
+/* Four small logos to a row. They shrink with the group, so they never wrap early. */
+.tools {
+  --size: min(32px, 19cqw);
+  --gap: min(13px, 7cqw);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--gap);
+  width: calc(4 * var(--size) + 3 * var(--gap) + 1px);
+  margin: 10px auto 0;
+}
+
+/* Logos only: no tile, border or glow. */
+.tool {
+  width: var(--size);
+  height: var(--size);
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+:host(.is-current) .tool {
+  pointer-events: auto;
+}
+
+.tool:hover,
+.tool:focus-visible {
+  transform: scale(1.14);
+}
+
+.tool img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.text {
+  top: 301px;
+  left: 0;
+  right: 0;
+  width: 290px;
+  margin: auto;
+  text-align: center;
+  pointer-events: auto;
+}
+
+.name {
+  margin-bottom: 8px;
+  font-size: 27px;
+}
+
+.text.in-flow {
+  top: 398px;
+  left: 6%;
+  right: 6%;
+  width: auto;
+}
+
+.in-flow .name {
+  font-size: 35.1px;
+}
+
+.description strong {
+  color: var(--color-ink);
+}
+
+/* The first caption comes in together with the heading; the next ones only change their words. */
+.in-flow .description {
+  animation: caption-in 0.8s 0.35s both;
+}
+
+@keyframes caption-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (max-width: 560px) {
+  .text {
+    top: 344px;
+    width: 236px;
+  }
+
+  /* Three to a row on phones, so each logo stays big enough to tap. */
+  .tools {
+    --size: min(26px, 27cqw);
+    --gap: min(9px, 8cqw);
+    width: calc(3 * var(--size) + 2 * var(--gap) + 1px);
+  }
+
+  .text.in-flow {
+    top: 412px;
+    left: 5%;
+    right: 5%;
+  }
+
+  .name {
+    font-size: 22.95px;
+  }
+
+  .in-flow .name {
+    font-size: 28.8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tool {
+    transition: none;
+  }
+
+  .in-flow .description {
+    animation: none;
+  }
+}

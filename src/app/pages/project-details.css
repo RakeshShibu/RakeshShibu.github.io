@@ -1,0 +1,172 @@
+.bar {
+  top: 58px;
+  left: 4%;
+  right: 4%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+}
+
+.bar .capsule {
+  padding: 7px 17px;
+  font-size: 13px;
+}
+
+.bar .quiet {
+  background: var(--color-tile);
+  box-shadow: 0 0 0 1px var(--color-line);
+}
+
+.count {
+  margin: 0 auto;
+  color: var(--color-ink);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* The dots draw the picture on the left, above the tools. */
+.text {
+  top: 112px;
+  left: 50%;
+  width: 46%;
+  pointer-events: auto;
+}
+
+.name {
+  font-size: 27px;
+}
+
+.origin {
+  margin: 6px 0 8px;
+  font-size: 15px;
+}
+
+.after-name {
+  margin-top: 8px;
+}
+
+.feature-list {
+  margin: 12px 0 0;
+}
+
+.feature-list li {
+  padding: 7px 0;
+}
+
+.tools {
+  top: 384px;
+  left: 5%;
+  display: grid;
+  gap: 8px;
+  width: 39%;
+  font-size: 13px;
+  line-height: 1.25;
+}
+
+.tools.many {
+  grid-template-columns: 1fr 1fr;
+}
+
+/* Every second project has its picture on the right. */
+:host(.text-first) .text {
+  left: 4%;
+}
+
+:host(.text-first) .tools {
+  left: 57%;
+}
+
+.tool {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.tool img {
+  flex: none;
+  width: 26px;
+  height: 26px;
+  object-fit: contain;
+}
+
+.tool b {
+  display: block;
+  color: var(--color-ink);
+  font-size: 14px;
+}
+
+.tool small {
+  font-size: 13px;
+}
+
+.many small {
+  display: none;
+}
+
+@media (max-width: 560px) {
+  .bar {
+    top: 52px;
+    gap: 6px;
+  }
+
+  .bar .capsule {
+    padding: 6px 12px;
+  }
+
+  /* One column: picture, text, then the tools along the bottom. */
+  .text,
+  :host(.text-first) .text {
+    top: 202px;
+    left: 5%;
+    width: 90%;
+    font-size: 14px;
+    line-height: 1.4;
+  }
+
+  .name {
+    font-size: 22.5px;
+  }
+
+  .origin {
+    margin: 3px 0 4px;
+    font-size: 14px;
+  }
+
+  .feature-list {
+    margin: 8px 0 0;
+  }
+
+  .feature-list li {
+    padding: 5px 0;
+  }
+
+  .tools,
+  :host(.text-first) .tools {
+    top: auto;
+    bottom: 12px;
+    left: 5%;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px 14px;
+    /* Leaves the corner to the chat bubble. */
+    width: 77%;
+  }
+
+  .tool {
+    gap: 6px;
+  }
+
+  .tool img {
+    width: 20px;
+    height: 20px;
+  }
+
+  .tool b {
+    font-size: 13px;
+  }
+
+  .tool small {
+    display: none;
+  }
+}

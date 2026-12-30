@@ -1,0 +1,168 @@
+/*
+ * Global styles: theme, page fade and the few looks that several pages share.
+ *
+ * Theme utilities: text-ink, text-muted, text-gold, bg-space, bg-surface, bg-tile, bg-action,
+ * border-line, font-body, font-display. The variant `small:` means a phone (560px wide or less).
+ *
+ * Shared classes
+ *   page          Added by the shell to each page host. Fills the content box and creates no stacking
+ *                 context, so a child can sit below the canvas (z-index 0 or 1) or above it.
+ *   page-content  Text and controls inside a page: above the dots (z-index 3), fades with the page.
+ *                 Give it its own position. Cards and logos placed by the scene must NOT use it.
+ *   is-current    Added by the shell to the page that is showing.
+ *   heading       Display font, 45px. <app-animated-heading> has it already; set only its font size.
+ *   role-line     Bold gold line under a heading.
+ *   capsule       Purple capsule button.
+ *   feature-list  List with a thin line above each item and bright <b> names.
+ *
+ * Variables from the shell: --text-scale (1 to 1.25). All px sizes inside the shell are scene units.
+ */
+@import '@fontsource/figtree/latin-400.css';
+@import '@fontsource/figtree/latin-700.css';
+@import '@fontsource/unbounded/latin-600.css';
+@import 'tailwindcss';
+
+@custom-variant small (@media (max-width: 560px));
+
+@theme {
+  --color-space: #0b0f2e;
+  --color-ink: #f1f3ff;
+  --color-muted: #b9c1ec;
+  --color-surface: #232b63b3;
+  --color-tile: #1b2255;
+  --color-line: #7f8de04d;
+  --color-action: #6446ee;
+  --color-gold: #ffc062;
+  --color-glow: #7a5cff8c;
+  --color-nebula-violet: #3b2a9e80;
+  --color-nebula-blue: #0f5a9e70;
+
+  --font-body: Figtree, system-ui, sans-serif;
+  --font-display: Unbounded, system-ui, sans-serif;
+}
+
+@layer base {
+  html,
+  body {
+    height: 100%;
+    overflow: hidden;
+    background: var(--color-space);
+  }
+
+  body {
+    color: var(--color-ink);
+    font: 400 16px/1.5 var(--font-body);
+  }
+
+  p,
+  ul {
+    text-wrap: balance;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  :is(button, a):focus-visible {
+    outline: 3px solid var(--color-ink);
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  .page {
+    position: absolute;
+    inset: 0;
+    visibility: hidden;
+    pointer-events: none;
+    color: var(--color-muted);
+    transition: visibility 0.25s;
+  }
+
+  .page-content {
+    position: absolute;
+    z-index: 3;
+    opacity: 0;
+    transition: opacity 0.25s;
+  }
+
+  .page.is-current {
+    visibility: visible;
+  }
+
+  .page.is-current .page-content {
+    opacity: 1;
+  }
+
+  /* The new page waits until the old one has faded out. */
+  .page.is-current,
+  .page.is-current .page-content {
+    transition-delay: 0.3s;
+  }
+
+  .is-current :is(button, a) {
+    pointer-events: auto;
+  }
+
+  .heading {
+    color: var(--color-ink);
+    font: 600 45px/1.08 var(--font-display);
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+  }
+
+  .role-line {
+    margin: 14px 0 6px;
+    color: var(--color-gold);
+    font-size: 19px;
+    font-weight: 700;
+  }
+
+  .capsule {
+    padding: 11px 28px;
+    border-radius: 99px;
+    background: var(--color-action);
+    box-shadow:
+      0 0 0 1px #ffffff33,
+      0 6px 34px var(--color-glow);
+    color: #fff;
+    font: 700 15px/1.4 var(--font-body);
+    white-space: nowrap;
+    transition:
+      box-shadow 0.25s,
+      transform 0.25s;
+  }
+
+  .capsule:hover {
+    box-shadow:
+      0 0 0 1px #ffffff80,
+      0 8px 46px var(--color-glow);
+    transform: translateY(-2px);
+  }
+
+  .feature-list {
+    margin: 14px 0 18px;
+  }
+
+  .feature-list li {
+    padding: 8px 0;
+    border-top: 1px solid var(--color-line);
+  }
+
+  .feature-list b {
+    color: var(--color-ink);
+  }
+
+  @media (max-width: 560px) {
+    .feature-list li {
+      padding: 6px 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .page,
+    .page-content {
+      transition: none;
+    }
+  }
+}

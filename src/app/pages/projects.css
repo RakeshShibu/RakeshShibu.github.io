@@ -1,0 +1,45 @@
+.card {
+  position: absolute;
+  top: 0;
+  left: 0;
+  visibility: hidden;
+  width: 230px;
+  height: 170px;
+  border: 1px solid var(--color-line);
+  border-radius: 24px;
+  background: var(--color-surface);
+  color: var(--color-ink);
+  font: 700 19px/1.2 var(--font-body);
+}
+
+.card span {
+  display: block;
+  padding: 0 14px;
+}
+
+.focused {
+  top: 302px;
+  left: 0;
+  right: 0;
+  width: min(500px, 90%);
+  margin: auto;
+  text-align: center;
+  pointer-events: auto;
+}
+
+.name {
+  margin-bottom: 8px;
+  font-size: 27.9px;
+}
+
+.more {
+  margin-top: 14px;
+  padding: 13px 44px;
+}
+
+@media (max-width: 560px) {
+  .card span {
+    width: 130px;
+    margin: auto;
+  }
+}
