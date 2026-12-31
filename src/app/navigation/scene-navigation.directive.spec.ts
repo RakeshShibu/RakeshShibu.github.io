@@ -124,6 +124,18 @@ describe('SceneNavigation', () => {
       expect(store.page()).toBe('contact');
     });
 
+    it('comes back to the last item of the previous page', () => {
+      openAndWait('contact');
+      wheel(-150);
+      expect(store.page()).toBe('skills');
+      expect(store.target).toBe(SKILLS.length);
+
+      openAndWait('skills');
+      wheel(-150);
+      expect(store.page()).toBe('projects');
+      expect(store.target).toBe(PROJECTS.length - 1);
+    });
+
     it('does not carry a resting list over to a page opened in the meantime', () => {
       openAndWait('projects');
       wheel(100);
@@ -183,6 +195,13 @@ describe('SceneNavigation', () => {
       store.showProject(PROJECTS.length - 1);
       swipe(60);
       expect(store.page()).toBe('skills');
+    });
+
+    it('comes back to the last item of the previous page', () => {
+      store.openTab('skills');
+      swipe(-60);
+      expect(store.page()).toBe('projects');
+      expect(store.target).toBe(PROJECTS.length - 1);
     });
 
     it('ignores two fingers', () => {

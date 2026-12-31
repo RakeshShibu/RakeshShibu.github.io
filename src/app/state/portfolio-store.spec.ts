@@ -51,7 +51,7 @@ describe('PortfolioStore', () => {
       expect(store.focusedProject()).toBe(0);
     });
 
-    it('starts at the first project when stepping back from Skills', () => {
+    it('starts at the last project when stepping back from Skills', () => {
       store.openTab('projects');
       store.showProject(LAST_PROJECT);
       run(5);
@@ -59,7 +59,32 @@ describe('PortfolioStore', () => {
       expect(store.page()).toBe('skills');
       store.step(-1);
       expect(store.page()).toBe('projects');
-      expect(store.focusedProject()).toBe(0);
+      expect(store.focusedProject()).toBe(LAST_PROJECT);
+      expect(store.motion.projectPosition).toBe(LAST_PROJECT);
+      expect(store.motion.projectTarget).toBe(LAST_PROJECT);
+    });
+
+    it('starts at the request flow when stepping back from Contact', () => {
+      store.openTab('contact');
+      store.step(-1);
+      expect(store.page()).toBe('skills');
+      expect(store.focusedSkill()).toBe(FLOW_STOP);
+      expect(store.motion.skillPosition).toBe(FLOW_STOP);
+    });
+
+    it('goes back through every stop it went forward through', () => {
+      const place = (): string => `${store.page()} ${store.target}`;
+      const walk = (direction: 1 | -1): string[] => {
+        const places = [place()];
+        for (;;) {
+          store.step(direction);
+          if (place() === places.at(-1)) return places;
+          places.push(place());
+        }
+      };
+      const forward = walk(1);
+      expect(forward).toHaveLength(3 + PROJECTS.length + SKILLS.length + 1);
+      expect(walk(-1)).toEqual(forward.reverse());
     });
 
     it('returns to the open project when its details are closed', () => {

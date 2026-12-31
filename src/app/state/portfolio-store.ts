@@ -75,10 +75,10 @@ export class PortfolioStore {
     }
   }
 
-  /** A tab: always opens at the start of that page. */
-  openTab(page: TabPage): void {
-    if (page === 'projects') this.jumpToProject(0);
-    if (page === 'skills') this.jumpToSkill(0);
+  /** A tab: opens at the start of that page, or at its end for a visitor who is going back. */
+  openTab(page: TabPage, from: 'start' | 'end' = 'start'): void {
+    if (page === 'projects') this.jumpToProject(from === 'end' ? LAST_PROJECT : 0);
+    if (page === 'skills') this.jumpToSkill(from === 'end' ? FLOW_STOP : 0);
     this.open(page);
   }
 
@@ -125,11 +125,14 @@ export class PortfolioStore {
     else this.openNeighbour(direction);
   }
 
-  /** The next (1) or previous (-1) tab. Nothing happens past the first and the last. */
+  /**
+   * The next (1) tab at its first stop, or the previous (-1) one at its last stop, so going back
+   * retraces the way forward. Nothing happens past the first and the last tab.
+   */
   openNeighbour(direction: 1 | -1): void {
     const current = TAB_ORDER.findIndex((page) => page === this.page());
     const neighbour = TAB_ORDER[current + direction];
-    if (current >= 0 && neighbour) this.openTab(neighbour);
+    if (current >= 0 && neighbour) this.openTab(neighbour, direction > 0 ? 'start' : 'end');
   }
 
   /** Follows a wheel or a finger, so it may stop between two items until `settle` is called. */
